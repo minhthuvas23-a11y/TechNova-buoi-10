@@ -5,6 +5,7 @@ const cartRetry = document.getElementById("cart-retry");
 let cartLoading = false;
 async function loadCart() {
   if (cartLoading) return;
+  document.getElementById("checkout-link").hidden = true;
   cartLoading = true; cartRetry.hidden = true;
   cartStatus.textContent = "Đang lấy sản phẩm từ API...";
   cartBody.replaceChildren(); document.getElementById("subtotal").textContent = "—";
@@ -62,6 +63,7 @@ async function loadCart() {
     document.getElementById("subtotal").textContent = formatPrice(total);
     cartStatus.textContent = !rows.length ? "Giỏ hàng đang trống." : issue ? "Một số sản phẩm chưa hợp lệ, chưa cộng vào tạm tính." : "Đã tải " + rows.length + " sản phẩm trong giỏ.";
     cartRetry.hidden = !issue;
+    document.getElementById("checkout-link").hidden = !rows.length || issue;
   } catch (error) { cartStatus.textContent = error.message; cartRetry.hidden = false; }
   finally { cartLoading = false; }
 }

@@ -56,4 +56,15 @@ Xem thêm NOTE_REVIEW_CUA_THAY.txt để biết các phần thầy đã chỉnh.
 
 Nguồn dữ liệu: https://dummyjson.com/docs/products. Đây là dữ liệu shop mẫu.
 Tài khoản và liên hệ chỉ thực hành trên trình duyệt. Mật khẩu demo còn lưu trong
-shop_users, không dùng mật khẩu thật. Bài hiện dừng ở giỏ hàng, không có đặt đơn.
+shop_users, không dùng mật khẩu thật. Có thêm đặt đơn demo, không có thanh toán thật.
+
+## Bước đặt đơn demo
+
+Từ giỏ hợp lệ bấm Đặt đơn demo để vào checkout.html. Đọc checkout.js theo thứ tự:
+readCheckoutItems -> renderCheckout -> readReceiver -> sự kiện submit -> showOrder.
+Form hợp lệ mới lấy lại sản phẩm API, kiểm tra số lượng và tổng giá. Sau khi lưu
+đơn vào technova_last_order thành công mới xóa technova_cart. Chỉ giữ đơn gần nhất,
+không có trang lịch sử đơn. Refresh URL có ?order=... để xem lại xác nhận.
+
+Thử tên toàn dấu cách, số điện thoại thiếu số, email sai, địa chỉ quá ngắn,
+giỏ trống và API lỗi. Những trường hợp này không được tạo đơn hoặc xóa giỏ.

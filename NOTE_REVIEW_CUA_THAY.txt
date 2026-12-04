@@ -28,7 +28,7 @@ cart.html, assets/js/cart.js, assets/js/cart-store.js
 - Có cập nhật số lượng, xóa sản phẩm, tạm tính USD và badge tổng số lượng.
 - Đổi số lượng xong cần bấm Cập nhật. Nhập sai thì giữ dữ liệu đã lưu trước đó.
 - Sản phẩm lỗi hoặc số lượng vượt tồn kho được báo riêng, chưa cộng vào tạm tính.
-- Không thêm bước đặt đơn hoặc thanh toán. Đã bỏ checkout.html cũ không dùng.
+- Có link sang bước đặt đơn demo khi giỏ đã tải đủ và số lượng hợp lệ.
 
 assets/js/config.js, assets/js/api.js, assets/js/ui.js
 - Config giữ địa chỉ API và danh mục tại một nơi.
@@ -75,4 +75,19 @@ EM LÀM TIẾP TRONG BUỔI SAU
 
 Cuối buổi em cần tự trình bày được luồng ID từ card sang URL chi tiết,
 từ chi tiết vào localStorage, rồi từ localStorage gọi API để dựng giỏ.
-Không cần làm thêm đặt đơn cho buổi này.
+Thử thêm bước đặt đơn demo: form sai phải giữ giỏ; đặt thành công mới xóa giỏ.
+
+THẦY BỔ SUNG BƯỚC ĐẶT ĐƠN DEMO
+
+checkout.html, assets/js/checkout.js
+- Form người nhận có họ tên, điện thoại, email, địa chỉ và ghi chú.
+- Chặn tên/địa chỉ trống hoặc quá ngắn, email sai, điện thoại không đủ 10 số.
+- Giỏ trống, API lỗi hoặc số lượng vượt tồn kho thì chưa đặt được.
+- Khi xác nhận lấy lại giá và tồn kho API; giá thay đổi phải xem lại tổng mới.
+- Lưu đơn gần nhất vào technova_last_order, sau đó mới xóa giỏ và cập nhật badge.
+- Có mã đơn, tổng tiền USD và màn hình xác nhận; tải lại vẫn xem được đơn vừa lưu.
+- Chặn bấm liên tiếp tạo đơn trùng. Lỗi lưu đơn thì giữ giỏ và báo lỗi.
+- Chỉ là demo localStorage, không gửi đơn, không thanh toán hay giao hàng thật.
+
+Em tự theo dõi giỏ -> kiểm tra form -> kiểm tra lại API -> lưu đơn -> xóa giỏ.
+Thử form sai, giỏ trống, mất mạng và tải lại màn hình xác nhận.
