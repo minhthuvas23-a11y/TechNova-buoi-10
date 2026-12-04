@@ -61,6 +61,21 @@ function renderDetail(product) {
   });
   document.title = `${product.title} | TechNova`;
   detailRoot.replaceChildren(view);
+  const input = document.getElementById("quantity");
+  input.max = product.stock;
+  const button = document.getElementById("add-to-cart-btn");
+  input.disabled = button.disabled = product.stock === 0;
+  if (!product.stock) button.textContent = "Hết hàng";
+  document.getElementById("add-cart-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const message = document.getElementById("cart-message");
+    try {
+      Cart.add(product, Number(input.value));
+      message.className = "text-success mt-3";
+      message.textContent = "Đã thêm vào giỏ hàng.";
+    } catch (error) { message.className = "text-danger mt-3"; message.textContent = error.message; }
+  });
+  loadRelated(product.id);
 }
 
 async function loadDetail() {
@@ -86,3 +101,16 @@ async function loadDetail() {
 }
 detailRetry.addEventListener("click", loadDetail);
 loadDetail();
+
+// Lỗi sản phẩm liên quan không làm mất nội dung chi tiết đã tải được.
+async function loadRelated(currentId) {
+  const status = document.getElementById("related-status");
+  const root = document.getElementById("related-list");
+  status.textContent = "Đang tải...";
+  try {
+    const items = (await fetchProducts()).filter(product => product.id !== currentId).slice(0,4);
+    root.replaceChildren();
+    items.forEach(product => root.append(createProductCard(product)));
+    status.textContent = items.length ? "" : "Chưa có sản phẩm liên quan.";
+  } catch { status.textContent = "Chưa tải được sản phẩm liên quan. Hãy tải lại trang để thử lại."; }
+}

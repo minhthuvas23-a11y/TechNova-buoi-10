@@ -18,6 +18,7 @@ async function fetchProducts() {
     throw new Error("Dữ liệu API không đúng cấu trúc products.");
   }
 
+  data.products.forEach(checkProduct);
   return data.products;
 }
 
@@ -34,5 +35,17 @@ async function fetchProductById(id) {
   if (!product || product.id !== Number(id) || typeof product.title !== "string" || !Number.isFinite(product.price)) {
     throw new Error("Dữ liệu chi tiết sản phẩm không hợp lệ.");
   }
+  checkProduct(product);
   return product;
+}
+
+// Chỉ nhận đúng danh mục của shop, giá và tồn kho hợp lệ.
+function checkProduct(product) {
+  if (!product || !Number.isSafeInteger(product.id) || product.id < 1 ||
+      typeof product.title !== "string" || !product.title.trim() ||
+      !Number.isFinite(product.price) || product.price < 0 ||
+      !Number.isInteger(product.stock) || product.stock < 0 ||
+      product.category !== API_CONFIG.CATEGORY) {
+    throw new Error("Dữ liệu sản phẩm không hợp lệ hoặc không thuộc danh mục của shop.");
+  }
 }

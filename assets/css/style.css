@@ -142,3 +142,11 @@ main { flex: 1; }
 .detail-thumb:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
 .api-detail-reviews { padding:26px; background:#fff; border:1px solid #e2e8f0; border-radius:16px; }
 @media(max-width:767px) { .api-detail-layout { grid-template-columns:1fr; padding:18px; gap:24px; } .api-detail-layout .detail-image-box { height:260px; } .detail-photo { max-height:240px; } }
+
+/* Ô số lượng vừa đủ đọc, bảng giỏ cuộn trong khung ở màn hình nhỏ. */
+.quantity-input { max-width:110px; }
+.cart-quantity { min-width:85px; max-width:110px; }
+.cart-summary { max-width:420px; }
+.cart-product { display:block; max-width:320px; overflow-wrap:anywhere; }
+.product-image { object-fit:contain; background:#f8fafc; }
+:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
