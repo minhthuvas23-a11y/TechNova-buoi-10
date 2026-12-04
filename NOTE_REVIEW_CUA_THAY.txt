@@ -1,99 +1,78 @@
-﻿THẦY NOTE LẠI CHO EM
+THẦY NOTE LẠI CHO EM
 
-Project đã có trang danh sách API và link truyền ID, nên thầy làm tiếp trên
-phần em đang viết, giữ DummyJSON và danh mục mobile-accessories.
+Thầy đã xem phần em đang làm và chỉnh các trang cho thống nhất hơn.
+Vẫn giữ giao diện TechNova, Bootstrap và API DummyJSON mobile-accessories.
+Code chia theo từng việc để em đọc và tự giải thích được luồng chạy.
 
-THẦY ĐÃ SỬA
+CÁC FILE THẦY ĐÃ XEM VÀ CHỈNH
 
-assets/js/api.js
-- Giữ fetchProducts(), thêm fetchProductById(id) gọi GET /products/{id}.
-- Kiểm tra ID trước khi gọi, kiểm tra response.ok, báo riêng trường hợp 404.
-- Chi tiết nhận một object sản phẩm, không lấy data.products như danh sách.
+index.html, assets/js/home.js
+- Bốn sản phẩm trang chủ lấy từ API, bấm vào đi đúng chi tiết theo ID.
+- Có thông báo đang tải, chưa có dữ liệu và thử lại khi lỗi.
+- Phần chia sẻ bên dưới được ghi rõ là nội dung minh họa.
 
-product-detail.html
-- Bỏ nội dung tai nghe, giá VND và các sản phẩm liên quan viết sẵn.
-- Dùng một template chung cho mọi ID, có vùng tải/lỗi và nút thử lại.
-- Bỏ phần navbar/giỏ bị lặp, không nạp main.js xử lý tăng badge giả ở trang này.
-- Hiện ảnh, tên, danh mục, mô tả, giá USD, thương hiệu, SKU, bảo hành mẫu,
-  tồn kho mẫu và các đánh giá từ nguồn.
+products.html, assets/js/products.js
+- Tìm tên, sắp xếp giá tăng/giảm trên danh sách đã lấy về.
+- Chưa tải được dữ liệu thì khóa tìm/sắp xếp, tránh làm mất thông báo lỗi.
 
-assets/js/product-detail.js
-- Đọc id bằng URLSearchParams, fetch lại theo ID rồi clone template để render.
-- Có chọn ảnh trong gallery, ảnh dự phòng khi thiếu/hỏng ảnh.
-- Chữ API dùng textContent, không ghép tên/mô tả/nhận xét vào innerHTML.
-- Link thiếu/sai ID hoặc không tìm thấy sản phẩm phải báo lỗi, không thay bằng
-  một sản phẩm mẫu khác. Refresh trang chi tiết vẫn lấy lại đúng ID.
+product-detail.html, assets/js/product-detail.js
+- Đọc ID trên URL rồi lấy chi tiết từ API; tải lại trang vẫn đúng sản phẩm.
+- Có ảnh, mô tả, giá USD, tồn kho, gallery và đánh giá mẫu từ nguồn.
+- Sản phẩm liên quan cùng danh mục, không hiện lại sản phẩm đang xem.
+- Thêm ô số lượng và nút thêm giỏ. Chặn ô trống, số âm, số lẻ, vượt tồn kho.
+- Thêm nhiều lần cùng sản phẩm thì cộng số lượng, tổng vẫn không vượt tồn kho.
 
-products.html và assets/js/products.js
-- Bổ sung nút chi tiết còn thiếu trong template, điền link đúng ID API.
-- Thêm select sắp xếp, khai báo biến rõ ràng và gắn sự kiện change một lần.
-- Sửa lỗi đăng ký sự kiện sắp xếp bên trong mỗi lần render.
-- Bỏ request sản phẩm nổi bật chạy nhầm ở trang danh sách và lời gọi hàm
-  createCartFromLocalStorage chưa được viết, tránh lỗi Console.
+cart.html, assets/js/cart.js, assets/js/cart-store.js
+- Giỏ dùng key technova_cart, chỉ lưu [{ id, quantity }].
+- Tên, ảnh, giá và tồn kho lấy lại từ API theo ID, không lưu giá mẫu vào giỏ.
+- Có cập nhật số lượng, xóa sản phẩm, tạm tính USD và badge tổng số lượng.
+- Đổi số lượng xong cần bấm Cập nhật. Nhập sai thì giữ dữ liệu đã lưu trước đó.
+- Sản phẩm lỗi hoặc số lượng vượt tồn kho được báo riêng, chưa cộng vào tạm tính.
+- Không thêm bước đặt đơn hoặc thanh toán. Đã bỏ checkout.html cũ không dùng.
 
-assets/css/style.css
-- Thêm bố cục chi tiết hai cột desktop, một cột mobile, ảnh contain không cắt.
+assets/js/config.js, assets/js/api.js, assets/js/ui.js
+- Config giữ địa chỉ API và danh mục tại một nơi.
+- API kiểm tra response.ok, mảng products, ID, danh mục, giá và tồn kho.
+- ui.js dùng chung cách tạo card và định dạng giá cho các trang.
+- Dữ liệu chữ từ API được gán bằng textContent.
 
-assets/images/product-placeholder.svg
-- Ảnh trung tính khi sản phẩm thiếu/hỏng ảnh.
+assets/js/storage.js, assets/js/account.js
+- Đọc JSON có xử lý lỗi để storage hỏng không làm dừng trang.
+- Giữ key shop_users và current_user của bài trước.
 
-index.html
-- Sửa các link tới trang chi tiết tĩnh đã không còn tồn tại hoặc thiếu ID,
-  cho về danh sách để chọn sản phẩm API trước. Các card trang chủ vẫn là mẫu,
-  chưa phải bốn sản phẩm nổi bật lấy từ API.
+dang-ky.html, dang-nhap.html, assets/js/dang-ky.js, assets/js/dang-nhap.js
+- Họ tên từ 2 đến 60 ký tự, email hợp lệ và kiểm tra trùng không phân biệt hoa thường.
+- Mật khẩu từ 6 đến 72 ký tự, xác nhận phải khớp, chặn chuỗi chỉ có dấu cách.
+- Đăng nhập kiểm tra tài khoản đã đăng ký. Phiên chỉ lưu tên và email.
+- Đây vẫn là tài khoản thực hành trên trình duyệt, không dùng mật khẩu thật.
 
-EM CẦN LÀM TIẾP
+contact.html, assets/js/contact.js
+- Sửa ID tin nhắn bị trùng với vùng báo kết quả.
+- Kiểm tra tên, email, tin nhắn từ 10 đến 1000 ký tự, không nhận toàn dấu cách.
+- Lưu liên hệ demo trong trình duyệt; chưa gửi email hay tin nhắn tới cửa hàng.
 
-[ ] Chạy products.html bằng Live Server -> chọn sản phẩm -> xem ID trên URL.
-[ ] Refresh chi tiết và kiểm tra Network có GET /products/ID.
-[ ] Tự giải thích khác nhau giữa data.products và object chi tiết.
-[ ] Thêm sản phẩm liên quan bằng API, bỏ sản phẩm đang xem khỏi danh sách.
-[ ] Làm home.js riêng để render bốn sản phẩm API ở trang chủ.
-[ ] Làm giỏ localStorage dạng [{ id, quantity }], thống nhất một key.
-[ ] Thêm số lượng nguyên, lớn hơn 0, không vượt tồn kho rồi mới lưu giỏ.
-[ ] Trang giỏ lấy lại tên/ảnh/giá từ API theo ID, không trộn giá VND mẫu với USD.
-[ ] Nối checkout sau khi giỏ API chạy đúng. Giỏ trống không được đặt hàng,
-     form sai không được xóa giỏ hay báo đặt thành công.
-[ ] Rà validate tài khoản, JSON storage hỏng và chỉ lưu tên/email vào phiên.
-[ ] Kiểm tra giao diện điện thoại/máy tính và Console trước khi nộp.
+assets/js/main.js, assets/css/style.css, about.html, faq.html
+- Menu hiển thị tài khoản và đăng xuất; badge lấy từ giỏ đã lưu.
+- Bỏ xử lý cộng badge giả và tính tiền VND cũ để không chạy trùng với giỏ API.
+- Giữ bố cục cơ bản, khung chi tiết gọn trên điện thoại và bảng giỏ cuộn trong khung.
 
-CHÚ Ý VỀ GIỎ HÀNG
+HUONG_DAN_BAT_DAU.md
+- Cập nhật thứ tự đọc code và cách theo dõi danh sách -> chi tiết -> giỏ.
+- Chỉ giữ note review TXT này, bỏ bản note Markdown cũ để tránh đọc nhầm.
 
-Trang giỏ và checkout hiện vẫn là bài mẫu cũ. Chi tiết API chưa nối thêm giỏ;
-thầy bỏ nút chỉ cộng badge để không báo đã lưu khi chưa có dữ liệu giỏ thật.
-Các chức năng cũ trong main.js chưa được viết lại toàn bộ.
+EM LÀM TIẾP TRONG BUỔI SAU
 
-THẦY ĐÃ KIỂM TRA
+[ ] Chạy bằng Live Server, tự đi hết trang chủ -> danh sách -> chi tiết -> giỏ.
+[ ] Chỉ ra nơi fetch API, nơi nhận data.products và nơi render card.
+[ ] Thử số lượng trống, âm, lẻ, vượt tồn kho; giải thích vì sao dùng Number
+    và Number.isInteger thay vì parseInt.
+[ ] Thêm cùng sản phẩm hai lần, xem Application -> Local Storage và giải thích
+    find, JSON.stringify, JSON.parse. Tải lại trang và kiểm tra badge.
+[ ] Tự thêm lọc sản phẩm còn hàng trên mảng API, kết hợp được với tìm/sắp xếp.
+[ ] Thử đăng ký email trùng, xác nhận sai; liên hệ thiếu nội dung phải báo lỗi.
+[ ] Thay liên kết mạng xã hội bằng link thật hoặc bỏ nếu không dùng.
+[ ] Rà giao diện điện thoại, ảnh dự phòng và thông báo khi mất mạng.
 
-- API thật danh sách và chi tiết trả HTTP 200, ID khớp sản phẩm đã chọn.
-- Cú pháp JS, link của trang chủ/danh sách/chi tiết và navbar không bị lặp.
-- Mô phỏng DOM: render danh sách, tìm/sắp xếp, link ID, mô tả/giá/ảnh/review,
-  link thiếu/sai ID, HTTP 404, dữ liệu sai cấu trúc và nút thử lại.
-- Chưa kiểm tra trực quan trên trình duyệt. Em cần mở Live Server để rà UI.
-
-BUỔI TIẾP THEO — THÊM GIỎ HÀNG VÀ LƯU LOCALSTORAGE
-
-Trong một buổi, em cần hoàn thành:
-
-1. Thêm ô số lượng và nút Thêm vào giỏ ở trang chi tiết
-- Chỉ nhận số nguyên từ 1 đến tồn kho API.
-- Chặn ô trống, số âm, số lẻ và vượt tồn kho.
-
-2. Lưu giỏ vào localStorage
-Dữ liệu mẫu:
-[
-  { id: 99, quantity: 2 },
-  { id: 100, quantity: 1 }
-]
-
-Chỉ lưu ID và số lượng. Thêm lại cùng sản phẩm thì cộng số lượng,
-không tạo dòng trùng; tổng số lượng của sản phẩm sau khi cộng vẫn
-không được vượt tồn kho API.
-
-3. Cập nhật badge giỏ hàng
-- Hiện tổng số lượng đã lưu.
-- Refresh hoặc chuyển trang vẫn giữ đúng số.
-
-Output cuối buổi: chọn sản phẩm -> nhập số lượng -> thêm giỏ -> tải lại
-trang vẫn còn dữ liệu. Em tự giải thích được JSON.stringify, JSON.parse,
-find và cách kiểm tra số lượng.
+Cuối buổi em cần tự trình bày được luồng ID từ card sang URL chi tiết,
+từ chi tiết vào localStorage, rồi từ localStorage gọi API để dựng giỏ.
+Không cần làm thêm đặt đơn cho buổi này.

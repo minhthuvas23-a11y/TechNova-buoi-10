@@ -11,18 +11,18 @@
     <main class="auth-container"><a class="auth-back" href="index.html">← Về TechNova</a>
         <div id="message-box" class="message-box" role="status" aria-live="polite"></div>
 
-        <p class="auth-demo-note">Tài khoản thực hành trên trình duyệt. Không dùng mật khẩu thật.</p><form id="login-form">
+        <p class="auth-demo-note">Tài khoản thực hành trên trình duyệt. Không dùng mật khẩu thật.</p><form novalidate id="login-form">
             <h2>Chào mừng trở lại!</h2>
             <p class="subtitle">Đăng nhập bằng tài khoản demo đã đăng ký</p>
             
             <div class="input-group">
                 <label for="login-email">Email</label>
-                <input type="email" id="login-email" placeholder="Nhập email của bạn" required>
+                <input type="email" autocomplete="email" maxlength="100" id="login-email" placeholder="Nhập email của bạn" required>
             </div>
 
             <div class="input-group">
                 <label for="login-password">Mật khẩu</label>
-                <input type="password" id="login-password" placeholder="Nhập mật khẩu" required>
+                <input type="password" maxlength="72" autocomplete="current-password" id="login-password" placeholder="Nhập mật khẩu" required>
             </div>
 
             <!-- TODO HS: Chỉ thêm ghi nhớ/quên mật khẩu khi đã xử lý được các luồng đó. -->
@@ -34,6 +34,8 @@
             </p>
         </form>
     </main>
-<script src="assets/js/dang-nhap.js"></script>
+<script src="assets/js/storage.js" defer></script>
+<script src="assets/js/account.js" defer></script>
+<script src="assets/js/dang-nhap.js" defer></script>
 </body>
 </html>

@@ -8,41 +8,11 @@ const retryButton = document.querySelector("#retry-products");
 const sortSelect = document.querySelector("#product-sort");
 let products = []; // Dữ liệu gốc từ API; tìm kiếm không làm thay đổi mảng này.
 let isLoading = false;
-
-function formatPrice(price) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(price);
-}
-
-// BƯỚC 4: Một object -> một card. Dùng textContent cho nội dung từ API.
-// cloneNode sao chép khung <template> mà không cần ghép dữ liệu vào innerHTML.
-function createProductCard(product) {
-  const card = document.querySelector("#product-card-template").content.cloneNode(true);
-  const image = card.querySelector("img");
-  image.src = product.thumbnail || "assets/images/headphones.svg";
-  image.alt = product.title;
-  image.addEventListener("error", () => {
-    image.src = "assets/images/headphones.svg";
-  }, { once: true });
-
-  card.querySelector(".product-brand").textContent = product.brand || "Phụ kiện điện tử";
-  card.querySelector(".product-title").textContent = product.title;
-  card.querySelector(".product-price").textContent = formatPrice(product.price);
-  card.querySelector(".product-description").textContent = product.description || "Chưa có mô tả.";
-  card.querySelector(".product-stock").textContent = product.stock > 0 ? `Còn ${product.stock} sản phẩm` : "Hết hàng";
-
-  // Giữ ID trên card để học sinh dùng khi thêm trang chi tiết hoặc giỏ hàng.
-  card.querySelector(".product-item").dataset.id = product.id;
-  // Trang chi tiết đọc ID này và gọi GET /products/{id}.
-  let detailLink = card.querySelector(".product-detail-link");
-  detailLink.href = `product-detail.html?id=${product.id}`;
-  return card;
-}
+let productsReady = false;
 
 // BƯỚC 5: Lọc trên mảng đã tải, không fetch lại mỗi lần gõ phím.
 function renderProducts() {
+  if (!productsReady) return;
   const keyword = productSearch.value.trim().toLowerCase();
   const visibleProducts = products.filter(product => product.title.toLowerCase().includes(keyword));
   // Sắp xếp trước khi render; chỉ đăng ký sự kiện change MỘT lần ở cuối file.
@@ -62,6 +32,8 @@ function renderProducts() {
 async function loadProducts() {
   if (isLoading) return;
   isLoading = true;
+  productsReady = false;
+  sortSelect.disabled = true;
   productSearch.disabled = true;
   retryButton.hidden = true;
   productList.setAttribute("aria-busy", "true");
@@ -70,7 +42,9 @@ async function loadProducts() {
 
   try {
     products = await fetchProducts();
+    productsReady = true;
     renderProducts();
+    sortSelect.disabled = false;
     productSearch.disabled = false;
   } catch (error) {
     productList.replaceChildren();
@@ -88,6 +62,3 @@ productSearch.addEventListener("input", renderProducts);
 sortSelect.addEventListener("change", renderProducts);
 retryButton.addEventListener("click", loadProducts);
 loadProducts();
-
-// TODO HS: Trang chủ cần file home.js riêng. Không chạy code cho #featured-list
-// hoặc gọi hàm giỏ chưa viết ở đây vì products.html không có các vùng đó.
